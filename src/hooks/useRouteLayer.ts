@@ -24,9 +24,6 @@ export function useRouteLayer(
       return;
     }
 
-    const beforeId = map
-      .getStyle()
-      .layers?.find((layer) => layer.type === "symbol")?.id;
     map.addSource(SOURCE_ID, {
       type: "geojson",
       data: {
@@ -34,38 +31,34 @@ export function useRouteLayer(
         features: [],
       },
     });
-    map.addLayer(
-      {
-        id: CASING_ID,
-        type: "line",
-        source: SOURCE_ID,
-        layout: {
-          "line-cap": "round",
-          "line-join": "round",
-        },
-        paint: {
-          "line-color": "#ffffff",
-          "line-width": 9,
-        },
+    // Basemap road/path layers can follow symbols, so append above all of them.
+    // The camera overlay initializes afterward and stays above the route.
+    map.addLayer({
+      id: CASING_ID,
+      type: "line",
+      source: SOURCE_ID,
+      layout: {
+        "line-cap": "round",
+        "line-join": "round",
       },
-      beforeId,
-    );
-    map.addLayer(
-      {
-        id: LINE_ID,
-        type: "line",
-        source: SOURCE_ID,
-        layout: {
-          "line-cap": "round",
-          "line-join": "round",
-        },
-        paint: {
-          "line-color": "#2563eb",
-          "line-width": 5,
-        },
+      paint: {
+        "line-color": "#ffffff",
+        "line-width": 9,
       },
-      beforeId,
-    );
+    });
+    map.addLayer({
+      id: LINE_ID,
+      type: "line",
+      source: SOURCE_ID,
+      layout: {
+        "line-cap": "round",
+        "line-join": "round",
+      },
+      paint: {
+        "line-color": "#2563eb",
+        "line-width": 5,
+      },
+    });
 
     return () => {
       lastFitKey.current = "";
