@@ -14,8 +14,8 @@ export function getCameraImageUrl(cameraId: string, cacheKey: string): string {
 }
 
 /**
- * Returns the camera locations within the route buffer, ordered by where
- * the route passes them.
+ * Returns the traffic camera locations within the route buffer, ordered by
+ * where the route passes them.
  */
 export function findCameraLocationsOnRoute(
   locations: CameraLocation[],
@@ -33,6 +33,10 @@ export function findCameraLocationsOnRoute(
   }> = [];
 
   for (const location of locations) {
+    if (location.isHiddenFromRoutes) {
+      continue;
+    }
+
     const nearest = nearestPointOnLine(route, point(location.coordinates), {
       units: "meters",
     });

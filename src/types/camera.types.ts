@@ -11,6 +11,8 @@ export type CameraLocation = {
   name: string;
   coordinates: Coordinates;
   cameras: TrafficCamera[];
+  // Car parks and bollards stay on the map but say nothing about traffic.
+  isHiddenFromRoutes?: boolean;
 };
 
 // Returned by /api/cameras/[cameraId]/status.

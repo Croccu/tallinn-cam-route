@@ -1878,6 +1878,7 @@ export const CAMERA_LOCATIONS: CameraLocation[] = [
         name: "Kalev P&R (vaade 3), Pärnu mnt 150",
       },
     ],
+    isHiddenFromRoutes: true,
   },
   {
     id: "pr-tondi",
@@ -1893,6 +1894,7 @@ export const CAMERA_LOCATIONS: CameraLocation[] = [
         name: "Tondi P&R, Pärnu mnt 142a",
       },
     ],
+    isHiddenFromRoutes: true,
   },
   {
     id: "pr-pirita",
@@ -1916,6 +1918,7 @@ export const CAMERA_LOCATIONS: CameraLocation[] = [
         name: "Pirita 2 P&R, Jõesuu tee 5",
       },
     ],
+    isHiddenFromRoutes: true,
   },
   {
     id: "pr-vaike-oismae",
@@ -1935,6 +1938,7 @@ export const CAMERA_LOCATIONS: CameraLocation[] = [
         name: "Väike-Õismäe P&R, Paldiski mnt 221",
       },
     ],
+    isHiddenFromRoutes: true,
   },
   {
     id: "pr-oru",
@@ -1946,6 +1950,7 @@ export const CAMERA_LOCATIONS: CameraLocation[] = [
         name: "Oru P&R, Narva mnt 120C",
       },
     ],
+    isHiddenFromRoutes: true,
   },
   {
     id: "pr-gonsiori",
@@ -1969,6 +1974,7 @@ export const CAMERA_LOCATIONS: CameraLocation[] = [
         name: "Gonsiori P&R (vaade 3), Gonsiori T7 / Laagna tee T12",
       },
     ],
+    isHiddenFromRoutes: true,
   },
   {
     id: "pr-laagri",
@@ -1984,6 +1990,7 @@ export const CAMERA_LOCATIONS: CameraLocation[] = [
         name: "Laagri P&R, Pärnu mnt 550",
       },
     ],
+    isHiddenFromRoutes: true,
   },
   // Rising bollards at the edge of the old town and Kalamaja.
   {
@@ -1996,6 +2003,7 @@ export const CAMERA_LOCATIONS: CameraLocation[] = [
         name: "Viru tn langetatav pollar",
       },
     ],
+    isHiddenFromRoutes: true,
   },
   {
     id: "vana-kalamaja-pollar",
@@ -2007,5 +2015,6 @@ export const CAMERA_LOCATIONS: CameraLocation[] = [
         name: "Vana-Kalamaja pollar",
       },
     ],
+    isHiddenFromRoutes: true,
   },
 ];

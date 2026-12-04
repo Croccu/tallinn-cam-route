@@ -142,9 +142,10 @@ export function RoutePlanner() {
         />
         {cameraSelection && selectedCameraLocation && (
           <CameraFeed
-            key={cameraSelection.openedAt}
             location={selectedCameraLocation}
+            routeLocations={routeCameraLocations}
             openedAt={cameraSelection.openedAt}
+            onSelect={selectCameraLocation}
             onClose={() => setCameraSelection(null)}
           />
         )}
