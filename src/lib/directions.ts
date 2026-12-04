@@ -111,7 +111,11 @@ export function buildDirectionsUrl(
     url.searchParams.set("exclude", exclusions.join(","));
   }
   if (options.mode === "driving") {
-    url.searchParams.set("depart_at", new Date(departureAt).toISOString());
+    // Mapbox rejects fractional seconds, including the ".000" ISO suffix.
+    url.searchParams.set(
+      "depart_at",
+      new Date(departureAt).toISOString().replace(/\.\d{3}Z$/, "Z"),
+    );
   }
 
   return url;

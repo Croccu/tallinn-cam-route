@@ -50,7 +50,33 @@ test("driving uses traffic routing, full geometry, steps and alternatives", () =
   assert.equal(url.searchParams.get("steps"), "true");
   assert.equal(url.searchParams.get("geometries"), "geojson");
   assert.equal(url.searchParams.get("overview"), "full");
-  assert.equal(url.searchParams.get("depart_at"), new Date(NOW).toISOString());
+  assert.equal(url.searchParams.get("depart_at"), "2026-12-04T10:00:00Z");
+});
+
+test("leave-now driving timestamps omit nonzero fractional seconds", () => {
+  const url = buildDirectionsUrl(
+    START,
+    END,
+    DEFAULT_ROUTE_OPTIONS,
+    TOKEN,
+    NOW + 789,
+  );
+  assert.equal(url.searchParams.get("depart_at"), "2026-12-04T10:00:00Z");
+});
+
+test("scheduled driving uses Mapbox's whole-second UTC format", () => {
+  const options = {
+    ...DEFAULT_ROUTE_OPTIONS,
+    departure: "2026-12-04T12:30",
+  };
+  const url = buildDirectionsUrl(
+    START,
+    END,
+    options,
+    TOKEN,
+    getDepartureAt(options, NOW),
+  );
+  assert.equal(url.searchParams.get("depart_at"), "2026-12-04T10:30:00Z");
 });
 
 test("walking omits traffic/departure and disables alternatives", () => {
@@ -304,8 +330,9 @@ test("comparison makes exactly three forecasts with shared settings and cancella
     estimates.map((estimate) => estimate.departureAt),
     [NOW, NOW + 30 * 60_000, NOW + 60 * 60_000],
   );
-  assert.deepEqual(
-    departures,
-    estimates.map((estimate) => new Date(estimate.departureAt).toISOString()),
-  );
+  assert.deepEqual(departures, [
+    "2026-12-04T10:00:00Z",
+    "2026-12-04T10:30:00Z",
+    "2026-12-04T11:00:00Z",
+  ]);
 });
