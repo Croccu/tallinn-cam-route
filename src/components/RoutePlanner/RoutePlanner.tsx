@@ -6,8 +6,12 @@ import { DirectionsList } from "@/components/DirectionsList/DirectionsList";
 import { MapView } from "@/components/MapView/MapView";
 import { RouteCameras } from "@/components/RouteCameras/RouteCameras";
 import { RouteForm } from "@/components/RouteForm/RouteForm";
+import { RouteOverview } from "@/components/RouteOverview/RouteOverview";
+import { RouteSettings } from "@/components/RouteSettings/RouteSettings";
+import { useRoutes } from "@/hooks/useRoutes";
 import { CAMERA_LOCATIONS } from "@/lib/cameraLocations";
 import { findCameraLocationsOnRoute } from "@/lib/cameraUtils";
+import { DEFAULT_ROUTE_OPTIONS } from "@/lib/directions";
 import type {
   RoutePoint,
   RoutePointKey,
@@ -15,13 +19,8 @@ import type {
   Suggestion,
 } from "@/types/address.types";
 import type { CameraSelection } from "@/types/camera.types";
-import type { RouteState } from "@/types/route.types";
+import type { RouteOptions } from "@/types/route.types";
 import "./RoutePlanner.css";
-
-type RoutePlannerState = {
-  points: RoutePoints;
-  route: RouteState;
-};
 
 const EMPTY_POINT: RoutePoint = {
   value: "",
@@ -29,20 +28,28 @@ const EMPTY_POINT: RoutePoint = {
 };
 
 export function RoutePlanner() {
-  const [{ points, route: routeState }, setState] = useState<RoutePlannerState>(
-    {
-      points: {
-        start: EMPTY_POINT,
-        end: EMPTY_POINT,
-      },
-      route: {
-        status: "idle",
-        route: null,
-      },
-    },
+  const [points, setPoints] = useState<RoutePoints>({
+    start: EMPTY_POINT,
+    end: EMPTY_POINT,
+  });
+  const [options, setOptions] = useState<RouteOptions>(DEFAULT_ROUTE_OPTIONS);
+  const planning = useRoutes(
+    points.start.suggestion,
+    points.end.suggestion,
+    options,
   );
+  const routeState = planning.state;
   const [cameraSelection, setCameraSelection] =
     useState<CameraSelection | null>(null);
+
+  const cameraCounts = useMemo(
+    () =>
+      planning.routes.map(
+        (route) =>
+          findCameraLocationsOnRoute(CAMERA_LOCATIONS, route.geometry).length,
+      ),
+    [planning.routes],
+  );
 
   const routeCameraLocations = useMemo(
     () =>
@@ -64,13 +71,6 @@ export function RoutePlanner() {
       )
     : undefined;
 
-  const updateRoute = useCallback((route: RouteState) => {
-    setState((current) => ({
-      ...current,
-      route,
-    }));
-  }, []);
-
   const selectCameraLocation = useCallback((locationId: string) => {
     setCameraSelection({
       locationId,
@@ -79,14 +79,7 @@ export function RoutePlanner() {
   }, []);
 
   function updatePoints(next: RoutePoints) {
-    setState({
-      points: next,
-      route: {
-        status:
-          next.start.suggestion && next.end.suggestion ? "loading" : "idle",
-        route: null,
-      },
-    });
+    setPoints(next);
   }
 
   function selectPoint(key: RoutePointKey, suggestion: Suggestion) {
@@ -122,6 +115,15 @@ export function RoutePlanner() {
             })
           }
         />
+        <RouteSettings
+          options={options}
+          onChange={setOptions}
+        />
+        <RouteOverview
+          planning={planning}
+          options={options}
+          cameraCounts={cameraCounts}
+        />
         {routeState.status === "success" && (
           <RouteCameras
             locations={routeCameraLocations}
@@ -129,7 +131,9 @@ export function RoutePlanner() {
             onSelect={selectCameraLocation}
           />
         )}
-        <DirectionsList state={routeState} />
+        {(routeState.status === "idle" || routeState.status === "success") && (
+          <DirectionsList state={routeState} />
+        )}
       </aside>
       <main className="route-planner__map">
         <MapView
@@ -137,7 +141,15 @@ export function RoutePlanner() {
           end={points.end.suggestion}
           cameraLocations={CAMERA_LOCATIONS}
           routeCameraLocationIds={routeCameraLocationIds}
-          onRouteChange={updateRoute}
+          route={routeState.route}
+          routeFitKey={JSON.stringify([
+            points.start.suggestion?.coordinates,
+            points.end.suggestion?.coordinates,
+            options.mode,
+            options.exclusions,
+            options.departure,
+            planning.selectedIndex,
+          ])}
           onCameraSelect={selectCameraLocation}
         />
         {cameraSelection && selectedCameraLocation && (

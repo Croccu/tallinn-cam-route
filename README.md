@@ -7,10 +7,19 @@ A work-in-progress app for checking traffic cameras along a route through Tallin
 - Landing page at `/`, with a traffic-photo hero and static Tallinn map preview.
 - Route planner at `/plan`, with an interactive map centered on Tallinn, zoom and rotation controls, and responsive resizing.
 - Start and destination autocomplete limited to the Tallinn area, with keyboard navigation and a swap button.
-- Driving-route calculation, route fitting on the map, distance/duration summaries, and turn-by-turn directions.
+- Traffic-aware driving, walking, and cycling routes, with route fitting and turn-by-turn directions.
+- Journey summaries with duration, distance, departure, arrival, and last-update times in Tallinn time.
+- Selectable alternative routes where supported, including camera-location counts.
+- Road-type preferences: avoid motorways, tolls, ferries, and unpaved roads when driving; avoid ferries when walking or cycling.
+- Manual refresh and optional one-minute updates for leave-now driving while the tab is visible.
+- Scheduled driving departures and on-demand comparisons of leaving now, in 30 minutes, and in an hour.
 - Recoverable messages for missing or invalid configuration and map/directions loading errors.
 
-Select an address suggestion for both endpoints to calculate a route automatically. Camera lookup is not implemented yet; references to camera discovery on the landing page describe the intended product.
+Select an address suggestion for both endpoints to calculate a route automatically. Selecting another route updates its directions, map geometry, and the existing route-camera lookup.
+
+Driving uses Mapbox's `driving-traffic` profile. Live traffic is used where available, with typical conditions otherwise; future departures are forecasts, not guarantees. Walking does not support alternative routes, and alternatives for other modes are not guaranteed. Road exclusions are best-effort; provider-reported violations appear as warnings. Arbitrary street avoidance is not implemented.
+
+Automatic updates preserve the last successful route if a refresh fails and show a stale-estimate warning. Scheduled departures and walking/cycling routes do not automatically refresh. Every routing refresh consumes a Directions API request; departure comparison makes three additional requests using the current road preferences and recommended routes, independently of the selected alternative or scheduled departure.
 
 ## Local setup
 
@@ -42,9 +51,12 @@ Restart the development server after changing `.env.local`. Configuration is val
 
 ## Validation
 
-There is currently no automated test suite or `npm test` script. Run the available static and build checks:
+The routing tests use Node.js's built-in test runner and type stripping (Node.js 22.6 or newer). They cover request options, response validation, cancellation, provider errors, departure comparisons, and Tallinn timezone/DST handling. They use mocked requests, not live Mapbox calls.
+
+Run the available checks:
 
 ```bash
+npm test
 npm run format:check
 npm run lint
 npm run build
@@ -60,6 +72,10 @@ For a manual smoke check:
 - Verify that the map is centered on Tallinn, navigation controls work, and resizing the window keeps the map fitted to its panel.
 - Type at least three characters in each address field. Select suggestions with the mouse and with the arrow/Enter keys; Escape should close the list.
 - Select both endpoints and verify the route, duration, distance, and turn-by-turn directions. Swap points, then edit or clear an endpoint and verify the old route is cleared.
+- Switch between driving, walking, and cycling; check mode labels, supported preferences, and whether alternative selection updates the map and camera lookup.
+- Choose a future departure in Tallinn time; verify the arrival forecast and compare leaving now versus later.
+- Verify manual refresh, automatic refresh only in visible tabs for leave-now driving, and retention of the last successful route after a failed refresh.
+- Change endpoints or modes while requests are in flight; verify outdated responses do not replace the current route.
 - Navigate away and back to check map/control cleanup.
 - With the token unset and the server restarted, verify that configuration messages appear instead of maps.
 
@@ -81,7 +97,11 @@ Public environment variables are embedded at build time; changing the token for 
 - `src/components/Hero/` and `src/components/MapSection/`: Server-rendered landing-page sections.
 - `src/components/PlannerPage/` and `src/components/RoutePlanner/`: Planner shell and interactive endpoint/route state.
 - `src/components/AddressInput/`, `src/components/RouteForm/`, `src/components/DirectionsList/`, and `src/components/MapView/`: Planner presentation.
-- `src/hooks/useMapbox.ts`: Mapbox/Directions initialization, route updates, resizing, and teardown.
+- `src/hooks/useMapbox.ts`: Mapbox initialization, resizing, and teardown.
+- `src/hooks/useRouteLayer.ts`: Selected-route GeoJSON rendering, endpoint markers, and route fitting without resetting the viewport on timed refresh.
+- `src/hooks/useRoutes.ts`: Abortable route requests, alternative selection, refresh lifecycle, and departure comparisons.
+- `src/lib/directions.ts`: Directions API request building, response validation, supported preferences, and Tallinn-time helpers.
+- `src/components/RouteSettings/` and `src/components/RouteOverview/`: Planning controls, journey summaries, alternative selection, and forecast comparisons.
 - `src/hooks/useAddressSuggestions.ts`: Debounced, abortable autocomplete requests.
 - `src/lib/`: Validated environment configuration, geocoding, map constants, and route geometry/formatting utilities.
 - `src/types/`: Shared domain models in camelCase `.types.ts` files and the third-party Directions module declaration.

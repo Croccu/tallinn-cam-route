@@ -10,7 +10,7 @@ import {
   RotateCcw,
   Undo2,
 } from "lucide-react";
-import { formatDistance, formatDuration } from "@/lib/routeUtils";
+import { formatDistance } from "@/lib/routeUtils";
 import type { RouteState, RouteStep } from "@/types/route.types";
 import "./DirectionsList.css";
 
@@ -76,16 +76,6 @@ export function DirectionsList({ state }: DirectionsListProps) {
             />
             Finding your route…
           </p>
-        )}
-        {state.status === "success" && state.route && (
-          <div className="directions-list__summary">
-            <p className="directions-list__duration">
-              {formatDuration(state.route.duration)}
-            </p>
-            <p className="directions-list__description">
-              {formatDistance(state.route.distance)} · Driving
-            </p>
-          </div>
         )}
       </div>
       {state.status === "error" && (
