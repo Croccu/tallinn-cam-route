@@ -2,10 +2,11 @@
 
 import { useCameraLayer } from "@/hooks/useCameraLayer";
 import { useMapbox } from "@/hooks/useMapbox";
+import { useRouteLayer } from "@/hooks/useRouteLayer";
 import { MAPBOX_CONFIGURATION_MESSAGE } from "@/lib/env";
 import type { Suggestion } from "@/types/address.types";
 import type { CameraLocation } from "@/types/camera.types";
-import type { RouteState } from "@/types/route.types";
+import type { DrivingRoute } from "@/types/route.types";
 import "./MapView.css";
 
 type MapViewProps = {
@@ -13,7 +14,8 @@ type MapViewProps = {
   end: Suggestion | null;
   cameraLocations: CameraLocation[];
   routeCameraLocationIds: ReadonlySet<string>;
-  onRouteChange: (state: RouteState) => void;
+  route: DrivingRoute | null;
+  routeFitKey: string;
   onCameraSelect: (locationId: string) => void;
 };
 
@@ -22,14 +24,12 @@ export function MapView({
   end,
   cameraLocations,
   routeCameraLocationIds,
-  onRouteChange,
+  route,
+  routeFitKey,
   onCameraSelect,
 }: MapViewProps) {
-  const { containerRef, map, mapError, hasMapboxToken } = useMapbox(
-    start,
-    end,
-    onRouteChange,
-  );
+  const { containerRef, map, mapError, hasMapboxToken } = useMapbox();
+  useRouteLayer(map, start, end, route, routeFitKey);
   const { cameraLayerError, isCameraHovered } = useCameraLayer(
     map,
     cameraLocations,

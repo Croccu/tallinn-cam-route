@@ -65,7 +65,7 @@ export function RouteForm({
       </div>
 
       <p className="route-form__hint">
-        Select an address suggestion for each point to get driving directions.
+        Select an address suggestion for each point to plan your journey.
       </p>
     </section>
   );

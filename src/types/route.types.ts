@@ -9,11 +9,28 @@ export type RouteStep = {
   };
 };
 
+export type TravelMode = "driving" | "walking" | "cycling";
+export type RoadExclusion = "motorway" | "toll" | "ferry" | "unpaved";
+
+export type RouteOptions = {
+  mode: TravelMode;
+  exclusions: RoadExclusion[];
+  departure: string;
+  hasAutoRefresh: boolean;
+};
+
+export type DepartureEstimate = {
+  departureAt: number;
+  duration: number;
+  distance: number;
+};
+
 export type DirectionsRoute = {
   geometry: LineString | string;
   distance: number;
   duration: number;
   legs: Array<{ steps: RouteStep[] }>;
+  warnings?: string[];
 };
 
 export type RouteGeometry = LineString;

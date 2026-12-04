@@ -1,0 +1,109 @@
+.route-overview,
+.route-overview__routes,
+.route-overview__comparison {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.route-overview__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.route-overview__summary {
+  border: 1px solid var(--accent);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  background: var(--info-background);
+  font-size: 0.875rem;
+}
+
+.route-overview__duration {
+  color: var(--info);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.route-overview__arrival {
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+.route-overview__note {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.route-overview__button {
+  border: 1px solid var(--border-strong);
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  background: var(--surface);
+  color: var(--info);
+  font-size: 0.8125rem;
+  text-align: left;
+}
+
+.route-overview__button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.route-overview__route {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  background: var(--surface);
+  font-size: 0.875rem;
+  text-align: left;
+}
+
+.route-overview__route:hover {
+  background: var(--hover);
+}
+
+.route-overview__route[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--info-background);
+}
+
+.route-overview__route-title {
+  font-weight: 600;
+}
+
+.route-overview__error {
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  background: var(--error-background);
+  color: var(--error);
+  font-size: 0.8125rem;
+}
+
+.route-overview__comparison {
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+}
+
+.route-overview__estimates li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-block: 0.5rem;
+  font-size: 0.8125rem;
+}
+
+.route-overview__estimates li + li {
+  border-top: 1px solid var(--border);
+}
