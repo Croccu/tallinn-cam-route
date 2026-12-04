@@ -6,6 +6,9 @@ import type { CameraLocation } from "@/types/camera.types";
  * The source lists camera names only, so coordinates are intersection
  * centres derived from OpenStreetMap. Junctions closer than ~50 m share
  * one location to keep their map icons from overlapping.
+ *
+ * Car parks use the centre of the lot. Cameras the source names only by
+ * road are placed from their image, so those positions are approximate.
  */
 export const CAMERA_LOCATIONS: CameraLocation[] = [
   {
@@ -671,6 +674,14 @@ export const CAMERA_LOCATIONS: CameraLocation[] = [
         id: "cam197",
         name: "Merivälja tee – Kloostrimetsa tee",
       },
+      {
+        id: "cam195",
+        name: "Merivälja tee (suund Merivälja)",
+      },
+      {
+        id: "cam196",
+        name: "Merivälja tee (suund kesklinn)",
+      },
     ],
   },
   // Gonsiori tn corridor out to Laagna tee.
@@ -829,6 +840,10 @@ export const CAMERA_LOCATIONS: CameraLocation[] = [
       {
         id: "cam044",
         name: "Odra tn – Lastekodu tn (suund bussijaam)",
+      },
+      {
+        id: "cam045",
+        name: "Lastekodu tn",
       },
     ],
   },
@@ -1091,12 +1106,16 @@ export const CAMERA_LOCATIONS: CameraLocation[] = [
   },
   {
     id: "peterburi-vao",
-    name: "Peterburi tee – Väo tee",
+    name: "Peterburi tee – Väo tee / Rahu tee",
     coordinates: [24.89685, 59.44084],
     cameras: [
       {
         id: "cam097",
         name: "Peterburi tee (suund kesklinn) – Väo tee",
+      },
+      {
+        id: "cam098",
+        name: "Peterburi tee (suund Narva) – Rahu tee",
       },
     ],
   },
@@ -1632,6 +1651,360 @@ export const CAMERA_LOCATIONS: CameraLocation[] = [
       {
         id: "cam060",
         name: "Narva mnt (suund linnast välja) – Vormsi tn",
+      },
+    ],
+  },
+  // Suurtüki tn, Suur Rannavärav, Pirita tee and Laagna tee near Selver.
+  {
+    id: "suur-rannavarav",
+    name: "Suur Rannavärav",
+    coordinates: [24.7494, 59.44315],
+    cameras: [
+      {
+        id: "cam141",
+        name: "Suur Rannavärava tn (suund vanalinn)",
+      },
+    ],
+  },
+  {
+    id: "suurtuki-trammitee",
+    name: "Suurtüki tn – trammitee",
+    coordinates: [24.74277, 59.44257],
+    cameras: [
+      {
+        id: "cam200",
+        name: "Suurtüki trammitee (suund vanalinn)",
+      },
+      {
+        id: "cam201",
+        name: "Suurtüki trammitee (suund Kopli)",
+      },
+    ],
+  },
+  {
+    id: "pirita-tee",
+    name: "Pirita tee",
+    coordinates: [24.79755, 59.44464],
+    cameras: [
+      {
+        id: "cam187",
+        name: "Pirita tee (suund Pirita)",
+      },
+    ],
+  },
+  {
+    id: "laagna-selver",
+    name: "Laagna tee – Selver",
+    coordinates: [24.78218, 59.43096],
+    cameras: [
+      {
+        id: "cam167",
+        name: "Laagna – Selveri (suund Laagna tee)",
+      },
+      {
+        id: "cam168",
+        name: "Laagna – Selveri (suund kesklinn)",
+      },
+    ],
+  },
+  // Järvevana tee from the railway crossing to Filtri tee, with the tunnel.
+  {
+    id: "jarvevana-raudtee",
+    name: "Järvevana tee – raudteeülesõit",
+    coordinates: [24.73675, 59.4043],
+    cameras: [
+      {
+        id: "cam030",
+        name: "Järvevana tee (suund Delta Plaza)",
+      },
+      {
+        id: "cam026",
+        name: "Järvevana tee (raudteeülesõit, suund Lasnamäe)",
+      },
+      {
+        id: "cam234",
+        name: "Järvevana tee (raudteeülesõit, suund Mustamäe)",
+      },
+      {
+        id: "cam233",
+        name: "Järvevana tee (suund Lasnamäe)",
+      },
+    ],
+  },
+  {
+    id: "jarvevana-veerenni",
+    name: "Järvevana tee – Veerenni tn",
+    coordinates: [24.75905, 59.41391],
+    cameras: [
+      {
+        id: "cam236",
+        name: "Järvevana tee – Veerenni tn (suund Mustamäe)",
+      },
+      {
+        id: "cam235",
+        name: "Järvevana tee – Veerenni tn (suund Lasnamäe)",
+      },
+    ],
+  },
+  {
+    id: "jarvevana-enne-tunnelit",
+    name: "Järvevana tee – enne tunnelit (suund Lasnamäe)",
+    coordinates: [24.76425, 59.41725],
+    cameras: [
+      {
+        id: "cam024",
+        name: "Järvevana tee (enne tunnelit, suund Lasnamäe)",
+      },
+    ],
+  },
+  {
+    id: "peterburi-tunnel",
+    name: "Peterburi tee tunnel",
+    coordinates: [24.76915, 59.4209],
+    cameras: [
+      {
+        id: "cam046",
+        name: "Lasnamäele (tunnelis)",
+      },
+    ],
+  },
+  {
+    id: "peterburi-enne-tunnelit",
+    name: "Peterburi tee – enne tunnelit (suund Mustamäe)",
+    coordinates: [24.7719, 59.4219],
+    cameras: [
+      {
+        id: "cam050",
+        name: "Mustamäele (enne tunnelit)",
+      },
+    ],
+  },
+  {
+    id: "jarvevana-filtri",
+    name: "Järvevana tee – Filtri tee tunnel",
+    coordinates: [24.7722, 59.42099],
+    cameras: [
+      {
+        id: "cam237",
+        name: "Järvevana tee (suund Mustamäe)",
+      },
+      {
+        id: "cam238",
+        name: "Järvevana tee – Filtri tee tunnel (suund Lasnamäe)",
+      },
+      {
+        id: "cam239",
+        name: "Järvevana tee – Filtri tee tunnel (suund Mustamäe)",
+      },
+    ],
+  },
+  {
+    id: "tehnika-veskiposti",
+    name: "Tehnika tn – Veskiposti tn",
+    coordinates: [24.76568, 59.42085],
+    cameras: [
+      {
+        id: "cam109",
+        name: "Tehnika tn – Veskiposti tn",
+      },
+    ],
+  },
+  // Pärnamäe tee from Narva mnt towards Viimsi.
+  {
+    id: "vana-narva-parnamae",
+    name: "Vana-Narva mnt – Pärnamäe tee",
+    coordinates: [24.90535, 59.46045],
+    cameras: [
+      {
+        id: "cam165",
+        name: "Vana-Narva mnt (linnast välja) – Pärnamäe tee",
+      },
+      {
+        id: "cam166",
+        name: "Vana-Narva mnt (linna) – Pärnamäe tee",
+      },
+    ],
+  },
+  {
+    id: "parnamae-muuga",
+    name: "Pärnamäe tee – Muuga tee",
+    coordinates: [24.90413, 59.46732],
+    cameras: [
+      {
+        id: "cam169",
+        name: "Pärnamäe tee – Muuga tee (suund Muuga)",
+      },
+      {
+        id: "cam170",
+        name: "Pärnamäe tee – Muuga tee (suund Narva mnt)",
+      },
+    ],
+  },
+  {
+    id: "parnamae-randvere",
+    name: "Pärnamäe tee – Randvere tee",
+    coordinates: [24.87997, 59.49092],
+    cameras: [
+      {
+        id: "cam173",
+        name: "Pärnamäe tee – Randvere tee (suund Lasnamäe)",
+      },
+      {
+        id: "cam174",
+        name: "Pärnamäe tee – Randvere tee (suund Viimsi)",
+      },
+    ],
+  },
+  // Park and ride car parks.
+  {
+    id: "pr-kalev",
+    name: "Kalev P&R",
+    coordinates: [24.73515, 59.40908],
+    cameras: [
+      {
+        id: "cam101",
+        name: "Kalev P&R (sissepääs), Pärnu mnt 150",
+      },
+      {
+        id: "cam016",
+        name: "Kalev P&R (vaade 1), Pärnu mnt 150",
+      },
+      {
+        id: "cam017",
+        name: "Kalev P&R (vaade 2), Pärnu mnt 150",
+      },
+      {
+        id: "cam102",
+        name: "Kalev P&R (vaade 3), Pärnu mnt 150",
+      },
+    ],
+  },
+  {
+    id: "pr-tondi",
+    name: "Tondi P&R",
+    coordinates: [24.73416, 59.41047],
+    cameras: [
+      {
+        id: "cam175",
+        name: "Tondi P&R (sissepääs), Pärnu mnt 142a",
+      },
+      {
+        id: "cam161",
+        name: "Tondi P&R, Pärnu mnt 142a",
+      },
+    ],
+  },
+  {
+    id: "pr-pirita",
+    name: "Pirita 1 ja 2 P&R",
+    coordinates: [24.83186, 59.46723],
+    cameras: [
+      {
+        id: "cam190",
+        name: "Pirita 1 P&R (sissepääs), Jõesuu tee 5",
+      },
+      {
+        id: "cam021",
+        name: "Pirita 1 P&R, Jõesuu tee 5",
+      },
+      {
+        id: "cam189",
+        name: "Pirita 2 P&R (sissepääs), Jõesuu tee 5",
+      },
+      {
+        id: "cam020",
+        name: "Pirita 2 P&R, Jõesuu tee 5",
+      },
+    ],
+  },
+  {
+    id: "pr-vaike-oismae",
+    name: "Väike-Õismäe P&R",
+    coordinates: [24.63542, 59.41294],
+    cameras: [
+      {
+        id: "cam192",
+        name: "Väike-Õismäe P&R (sissepääs 1), Paldiski mnt 221",
+      },
+      {
+        id: "cam022",
+        name: "Väike-Õismäe P&R (sissepääs 2), Paldiski mnt 221",
+      },
+      {
+        id: "cam191",
+        name: "Väike-Õismäe P&R, Paldiski mnt 221",
+      },
+    ],
+  },
+  {
+    id: "pr-oru",
+    name: "Oru P&R",
+    coordinates: [24.80395, 59.44292],
+    cameras: [
+      {
+        id: "cam023",
+        name: "Oru P&R, Narva mnt 120C",
+      },
+    ],
+  },
+  {
+    id: "pr-gonsiori",
+    name: "Gonsiori P&R",
+    coordinates: [24.78266, 59.43163],
+    cameras: [
+      {
+        id: "cam157",
+        name: "Gonsiori P&R (sissepääs), Gonsiori T7 / Laagna tee T12",
+      },
+      {
+        id: "cam158",
+        name: "Gonsiori P&R (vaade 1), Gonsiori T7 / Laagna tee T12",
+      },
+      {
+        id: "cam159",
+        name: "Gonsiori P&R (vaade 2), Gonsiori T7 / Laagna tee T12",
+      },
+      {
+        id: "cam160",
+        name: "Gonsiori P&R (vaade 3), Gonsiori T7 / Laagna tee T12",
+      },
+    ],
+  },
+  {
+    id: "pr-laagri",
+    name: "Laagri P&R",
+    coordinates: [24.62856, 59.35546],
+    cameras: [
+      {
+        id: "cam171",
+        name: "Laagri P&R (sissepääs), Pärnu mnt 550",
+      },
+      {
+        id: "cam172",
+        name: "Laagri P&R, Pärnu mnt 550",
+      },
+    ],
+  },
+  // Rising bollards at the edge of the old town and Kalamaja.
+  {
+    id: "viru-pollar",
+    name: "Viru tn pollar",
+    coordinates: [24.75147, 59.43661],
+    cameras: [
+      {
+        id: "cam124",
+        name: "Viru tn langetatav pollar",
+      },
+    ],
+  },
+  {
+    id: "vana-kalamaja-pollar",
+    name: "Vana-Kalamaja tn pollar",
+    coordinates: [24.73854, 59.44126],
+    cameras: [
+      {
+        id: "cam240",
+        name: "Vana-Kalamaja pollar",
       },
     ],
   },
