@@ -1247,4 +1247,392 @@ export const CAMERA_LOCATIONS: CameraLocation[] = [
       },
     ],
   },
+  // Kaarli pst and Endla tn out to Tehnika tn and Tulika tn.
+  {
+    id: "kaarli-toompuiestee-endla",
+    name: "Kaarli pst – Toompuiestee – Endla tn",
+    coordinates: [24.73865, 59.43125],
+    cameras: [
+      {
+        id: "cam014",
+        name: "Kaarli pst – Toompuiestee (suund kesklinn)",
+      },
+      {
+        id: "cam018",
+        name: "Endla tn – Toompuiestee (suund Kaarli pst)",
+      },
+      {
+        id: "cam019",
+        name: "Endla tn – Toompuiestee (suund Tõnismägi)",
+      },
+    ],
+  },
+  {
+    id: "kaarli-toompea",
+    name: "Kaarli pst – Toompea tn",
+    coordinates: [24.74003, 59.43214],
+    cameras: [
+      {
+        id: "cam015",
+        name: "Kaarli pst – Toompea tn",
+      },
+      {
+        id: "cam003",
+        name: "Kaarli pst – Toompea tn (suund Kaarli)",
+      },
+    ],
+  },
+  {
+    id: "tehnika-luise-endla",
+    name: "Tehnika tn – Luise tn / Endla tn",
+    coordinates: [24.72625, 59.42853],
+    cameras: [
+      {
+        id: "cam031",
+        name: "Luise tn – Tehnika tn (suund kesklinn)",
+      },
+      {
+        id: "cam033",
+        name: "Luise tn – Tehnika tn (suund Taksopark)",
+      },
+      {
+        id: "cam032",
+        name: "Endla tn – Tehnika tn (suund kesklinn)",
+      },
+      {
+        id: "cam034",
+        name: "Endla tn – Tehnika tn (suund Balti jaam)",
+      },
+    ],
+  },
+  {
+    id: "sopruse-endla-tulika",
+    name: "Sõpruse pst – Endla tn – Tulika tn",
+    coordinates: [24.72016, 59.42739],
+    cameras: [
+      {
+        id: "cam134",
+        name: "Sõpruse pst – Endla tn – Tulika tn (suund kesklinn)",
+      },
+      {
+        id: "cam132",
+        name: "Sõpruse pst – Endla tn – Tulika tn (suund Sõle tn)",
+      },
+      {
+        id: "cam133",
+        name: "Sõpruse pst – Endla tn – Tulika tn (suund Sõpruse pst)",
+      },
+    ],
+  },
+  // Tammsaare tee from the railway viaduct to Ehitajate tee.
+  {
+    id: "tammsaare-alajaama",
+    name: "Tammsaare tee – Alajaama viadukt",
+    coordinates: [24.7264, 59.40264],
+    cameras: [
+      {
+        id: "cam129",
+        name: "Tammsaare tee – Alajaama viadukt (suund Järvevana)",
+      },
+      {
+        id: "cam130",
+        name: "Tammsaare tee – Alajaama viadukt (suund Tondi)",
+      },
+    ],
+  },
+  {
+    id: "tammsaare-sojakooli",
+    name: "Tammsaare tee – Sõjakooli tn",
+    coordinates: [24.7172, 59.40243],
+    cameras: [
+      {
+        id: "cam198",
+        name: "Tammsaare tee – Sõjakooli tn (suund Tondi)",
+      },
+    ],
+  },
+  {
+    id: "tammsaare-k-rauta",
+    name: "Tammsaare tee – K-Rauta ristmik",
+    coordinates: [24.7156, 59.40227],
+    cameras: [
+      {
+        id: "cam199",
+        name: "Tammsaare tee (K-Rauta vasakpööre)",
+      },
+    ],
+  },
+  {
+    id: "tammsaare-tondi",
+    name: "Tammsaare tee – Tondi tn",
+    coordinates: [24.711, 59.40248],
+    cameras: [
+      {
+        id: "cam025",
+        name: "Tammsaare tee – Tondi tn (suund Sõpruse)",
+      },
+      {
+        id: "cam027",
+        name: "Tammsaare tee – Tondi tn (suund Järvevana)",
+      },
+    ],
+  },
+  {
+    id: "tammsaare-sopruse",
+    name: "Tammsaare tee – Sõpruse pst",
+    coordinates: [24.70088, 59.40506],
+    cameras: [
+      {
+        id: "cam071",
+        name: "Sõpruse pst – Tammsaare tee (suund Õismäe)",
+      },
+      {
+        id: "cam072",
+        name: "Sõpruse pst (suund kesklinn) – Tammsaare tee",
+      },
+      {
+        id: "cam135",
+        name: "Sõpruse pst – Tammsaare tee (suund Järvevana)",
+      },
+    ],
+  },
+  {
+    id: "tammsaare-mustamae",
+    name: "Tammsaare tee – Mustamäe tee",
+    coordinates: [24.68496, 59.40841],
+    cameras: [
+      {
+        id: "cam067",
+        name: "Mustamäe tee – Tammsaare tee (suund Õismäe)",
+      },
+      {
+        id: "cam068",
+        name: "Mustamäe tee (suund kesklinn) – Tammsaare tee",
+      },
+    ],
+  },
+  {
+    id: "tammsaare-laki",
+    name: "Tammsaare tee – Laki tn",
+    coordinates: [24.67457, 59.40973],
+    cameras: [
+      {
+        id: "cam243",
+        name: "Tammsaare tee – Laki tn (suund Tondi)",
+      },
+    ],
+  },
+  {
+    id: "tammsaare-ehitajate",
+    name: "Tammsaare tee – Ehitajate tee",
+    coordinates: [24.66835, 59.41041],
+    cameras: [
+      {
+        id: "cam242",
+        name: "Tammsaare tee – Ehitajate tee",
+      },
+    ],
+  },
+  // Mustamäe: Laki tn, Ehitajate tee, Vilde tee and Kadaka tee.
+  {
+    id: "laki-karjavalja",
+    name: "Laki tn – Karjavälja tn",
+    coordinates: [24.67489, 59.41041],
+    cameras: [
+      {
+        id: "cam244",
+        name: "Laki tn – Karjavälja tn",
+      },
+    ],
+  },
+  {
+    id: "ehitajate-kadaka",
+    name: "Ehitajate tee – Kadaka tee",
+    coordinates: [24.66468, 59.41079],
+    cameras: [
+      {
+        id: "cam085",
+        name: "Ehitajate tee (suund Õismäe) – Kadaka tee",
+      },
+      {
+        id: "cam086",
+        name: "Ehitajate tee (suund Mustamäe) – Kadaka tee",
+      },
+    ],
+  },
+  {
+    id: "ehitajate-vilde",
+    name: "Ehitajate tee – Vilde tee",
+    coordinates: [24.66919, 59.40404],
+    cameras: [
+      {
+        id: "cam029",
+        name: "Ehitajate tee – Vilde tee (Õismäele, Szolnokisse)",
+      },
+    ],
+  },
+  {
+    id: "sopruse-vilde",
+    name: "Sõpruse pst – Vilde tee",
+    coordinates: [24.69447, 59.40115],
+    cameras: [
+      {
+        id: "cam206",
+        name: "Sõpruse pst – Vilde tee (suund Mustamäe tee)",
+      },
+      {
+        id: "cam207",
+        name: "Sõpruse pst – Vilde tee (suund PERH)",
+      },
+    ],
+  },
+  {
+    id: "kadaka-akadeemia",
+    name: "Kadaka tee – Akadeemia tee",
+    coordinates: [24.65561, 59.4041],
+    cameras: [
+      {
+        id: "cam121",
+        name: "Kadaka tee – Akadeemia tee (linnast välja)",
+      },
+      {
+        id: "cam122",
+        name: "Kadaka tee – Akadeemia tee (linna)",
+      },
+    ],
+  },
+  // Põhja-Tallinn: Sõle tn, Kopli tn, Sitsi tn and Tööstuse tn.
+  {
+    id: "sole-kolde",
+    name: "Sõle tn – Kolde pst",
+    coordinates: [24.70778, 59.43964],
+    cameras: [
+      {
+        id: "cam146",
+        name: "Sõle tn – Kolde pst (suund Kopli)",
+      },
+      {
+        id: "cam147",
+        name: "Sõle tn – Kolde pst (suund kesklinn)",
+      },
+    ],
+  },
+  {
+    id: "sole-sitsi",
+    name: "Sõle tn – Sitsi tn",
+    coordinates: [24.69822, 59.44899],
+    cameras: [
+      {
+        id: "cam138",
+        name: "Sõle tn – Sitsi tn (suund Kopli)",
+      },
+      {
+        id: "cam139",
+        name: "Sõle tn – Sitsi tn (suund kesklinn)",
+      },
+    ],
+  },
+  {
+    id: "kopli-sitsi-paljassaare",
+    name: "Kopli tn – Sitsi tn – Paljassaare tee",
+    coordinates: [24.70365, 59.45362],
+    cameras: [
+      {
+        id: "cam144",
+        name: "Sitsi tn – Paljassaare tee",
+      },
+      {
+        id: "cam145",
+        name: "Kopli tn – Sitsi tn",
+      },
+    ],
+  },
+  {
+    id: "kopli-erika-ristiku",
+    name: "Kopli tn – Erika tn – Ristiku tn",
+    coordinates: [24.71197, 59.44833],
+    cameras: [
+      {
+        id: "cam148",
+        name: "Kopli tn (suund kesklinn) – Erika tn (suund kesklinn)",
+      },
+      {
+        id: "cam149",
+        name: "Kopli tn (suund Kopli) – Ristiku tn",
+      },
+    ],
+  },
+  {
+    id: "toostuse-kalaranna-krulli",
+    name: "Tööstuse tn – Kalaranna tn – Krulli tn",
+    coordinates: [24.72229, 59.45061],
+    cameras: [
+      {
+        id: "cam049",
+        name: "Kalaranna tn – Tööstuse tn (suund kesklinn)",
+      },
+      {
+        id: "cam041",
+        name: "Krulli tn – Tööstuse tn (suund Kopli)",
+      },
+    ],
+  },
+  // Nõmme centre and Pärnu mnt through Hiiu.
+  {
+    id: "nomme-keskus",
+    name: "Nõmme keskus",
+    coordinates: [24.68393, 59.38791],
+    cameras: [
+      {
+        id: "cam073",
+        name: "Nõmme keskus (suund Järve)",
+      },
+      {
+        id: "cam074",
+        name: "Nõmme keskus (suund Hiiu)",
+      },
+      {
+        id: "cam075",
+        name: "Nõmme keskus (suund Mustamäe)",
+      },
+    ],
+  },
+  {
+    id: "parnu-hiiu",
+    name: "Pärnu mnt – Hiiu tn",
+    coordinates: [24.67125, 59.38383],
+    cameras: [
+      {
+        id: "cam209",
+        name: "Pärnu mnt – Hiiu tn",
+      },
+    ],
+  },
+  {
+    id: "parnu-vaana",
+    name: "Pärnu mnt – Vääna tn",
+    coordinates: [24.66992, 59.38333],
+    cameras: [
+      {
+        id: "cam208",
+        name: "Pärnu mnt – Vääna tn (suund jaam)",
+      },
+    ],
+  },
+  // Narva mnt in Lasnamäe, east of Pirita.
+  {
+    id: "narva-kose-vormsi",
+    name: "Narva mnt – Kose tee / Vormsi tn",
+    coordinates: [24.8706, 59.45497],
+    cameras: [
+      {
+        id: "cam040",
+        name: "Narva mnt (suund linna) – Kose tee",
+      },
+      {
+        id: "cam060",
+        name: "Narva mnt (suund linnast välja) – Vormsi tn",
+      },
+    ],
+  },
 ];
