@@ -1,0 +1,92 @@
+.route-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1.25rem;
+}
+
+.route-settings__fieldset {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.route-settings__legend,
+.route-settings__label {
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.route-settings__modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.route-settings__mode {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+}
+
+.route-settings__mode:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--info-background);
+  color: var(--info);
+}
+
+.route-settings__departure,
+.route-settings__label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.route-settings__input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.5rem;
+  padding: 0.65rem;
+  background: var(--surface);
+  color: var(--foreground);
+  font: inherit;
+  color-scheme: light dark;
+}
+
+.route-settings__input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.route-settings__checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-block: 0.4rem;
+  font-size: 0.8125rem;
+}
+
+.route-settings__checkbox input {
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+  accent-color: var(--accent);
+}
+
+.route-settings__preferences summary {
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.route-settings__note {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
