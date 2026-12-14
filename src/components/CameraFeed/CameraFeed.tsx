@@ -6,6 +6,7 @@ import { Video, VideoOff, X } from "lucide-react";
 import { useCameraStatus } from "@/hooks/useCameraStatus";
 import {
   CAMERA_REFRESH_INTERVAL_MS,
+  CAMERA_RETRY_INTERVAL_MS,
   getCameraImageUrl,
 } from "@/lib/cameraUtils";
 import type { CameraLocation, TrafficCamera } from "@/types/camera.types";
@@ -27,12 +28,27 @@ type CameraViewProps = LiveCameraImageProps;
 const CAMERA_IMAGE_WIDTH = 1280;
 const CAMERA_IMAGE_HEIGHT = 720;
 
+function CameraOfflinePlaceholder() {
+  return (
+    <div className="camera-feed__placeholder camera-feed__placeholder--offline">
+      <VideoOff
+        className="camera-feed__offline-icon"
+        aria-hidden
+      />
+      <p className="camera-feed__offline-message">Ühendus kaameraga puudub.</p>
+    </div>
+  );
+}
+
 /**
  * The cameras publish still JPEGs. Each frame is requested only after the
  * previous one settles, so slow connections never abort frames mid-load.
+ * Failed loads show the offline state and retry less often until a frame
+ * succeeds again (e.g. while ristmikud.tallinn.ee is down).
  */
 function LiveCameraImage({ camera, openedAt }: LiveCameraImageProps) {
   const [frame, setFrame] = useState(0);
+  const [isUnavailable, setIsUnavailable] = useState(false);
   const timeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -43,15 +59,39 @@ function LiveCameraImage({ camera, openedAt }: LiveCameraImageProps) {
     };
   }, []);
 
-  const scheduleNextFrame = () => {
+  const scheduleNextFrame = (delayMs: number) => {
     if (timeoutRef.current !== null) {
       window.clearTimeout(timeoutRef.current);
     }
 
     timeoutRef.current = window.setTimeout(() => {
       setFrame((current) => current + 1);
-    }, CAMERA_REFRESH_INTERVAL_MS);
+    }, delayMs);
   };
+
+  if (isUnavailable) {
+    return (
+      <div className="camera-feed__unavailable">
+        <CameraOfflinePlaceholder />
+        {/* Keep requesting frames while unavailable so recovery is automatic. */}
+        <Image
+          className="camera-feed__image camera-feed__image--probe"
+          src={getCameraImageUrl(camera.id, `${openedAt}-${frame}`)}
+          alt=""
+          width={CAMERA_IMAGE_WIDTH}
+          height={CAMERA_IMAGE_HEIGHT}
+          unoptimized
+          onLoad={() => {
+            setIsUnavailable(false);
+            scheduleNextFrame(CAMERA_REFRESH_INTERVAL_MS);
+          }}
+          onError={() => {
+            scheduleNextFrame(CAMERA_RETRY_INTERVAL_MS);
+          }}
+        />
+      </div>
+    );
+  }
 
   return (
     <Image
@@ -61,8 +101,13 @@ function LiveCameraImage({ camera, openedAt }: LiveCameraImageProps) {
       width={CAMERA_IMAGE_WIDTH}
       height={CAMERA_IMAGE_HEIGHT}
       unoptimized
-      onLoad={scheduleNextFrame}
-      onError={scheduleNextFrame}
+      onLoad={() => {
+        scheduleNextFrame(CAMERA_REFRESH_INTERVAL_MS);
+      }}
+      onError={() => {
+        setIsUnavailable(true);
+        scheduleNextFrame(CAMERA_RETRY_INTERVAL_MS);
+      }}
     />
   );
 }
@@ -73,25 +118,17 @@ function CameraView({ camera, openedAt }: CameraViewProps) {
   if (connection === "checking") {
     return (
       <div
-        className="camera-feed__placeholder"
+        className="camera-feed__placeholder camera-feed__placeholder--checking"
         aria-busy
-      />
+      >
+        <p className="camera-feed__checking-message">Checking camera…</p>
+      </div>
     );
   }
 
   // Replaces the camera server's own offline placeholder image.
   if (connection === "offline") {
-    return (
-      <div className="camera-feed__placeholder camera-feed__placeholder--offline">
-        <VideoOff
-          className="camera-feed__offline-icon"
-          aria-hidden
-        />
-        <p className="camera-feed__offline-message">
-          Ühendus kaameraga puudub.
-        </p>
-      </div>
-    );
+    return <CameraOfflinePlaceholder />;
   }
 
   return (

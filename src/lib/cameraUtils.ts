@@ -8,6 +8,8 @@ const CAMERA_IMAGE_BASE_URL = "https://ristmikud.tallinn.ee/last";
 // Wide enough for dual carriageways, narrow enough to skip parallel streets.
 export const CAMERA_ROUTE_BUFFER_METERS = 40;
 export const CAMERA_REFRESH_INTERVAL_MS = 1000;
+// Back off while the city camera host is unreachable so we do not hammer it.
+export const CAMERA_RETRY_INTERVAL_MS = 30_000;
 
 export function getCameraImageUrl(cameraId: string, cacheKey: string): string {
   return `${CAMERA_IMAGE_BASE_URL}/${cameraId}.jpg?t=${cacheKey}`;

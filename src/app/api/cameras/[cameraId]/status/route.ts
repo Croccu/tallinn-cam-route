@@ -62,13 +62,16 @@ export async function GET(_request: Request, { params }: CameraStatusContext) {
       },
     });
   } catch {
-    return NextResponse.json(
-      {
-        error: "Camera status is unavailable.",
+    // Unreachable host (outage, timeout) is offline for the UI — not a proxy
+    // error. Returning a status body keeps the feed from hanging on retries.
+    const status: CameraStatus = {
+      isOnline: false,
+    };
+
+    return NextResponse.json(status, {
+      headers: {
+        "Cache-Control": "no-store",
       },
-      {
-        status: 502,
-      },
-    );
+    });
   }
 }
