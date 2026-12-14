@@ -67,6 +67,7 @@
 }
 
 .camera-feed__figure {
+  position: relative;
   margin: 0;
 }
 
@@ -78,6 +79,22 @@
   border-radius: 0.5rem;
   background: var(--surface-subtle);
   object-fit: cover;
+}
+
+.camera-feed__unavailable {
+  position: relative;
+}
+
+.camera-feed__image--probe {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
 }
 
 .camera-feed__placeholder {
@@ -92,6 +109,7 @@
   background: var(--surface-subtle);
 }
 
+.camera-feed__placeholder--checking,
 .camera-feed__placeholder--offline {
   border: 1px dashed var(--border-strong);
   color: var(--muted);
@@ -102,7 +120,8 @@
   height: 1.5rem;
 }
 
-.camera-feed__offline-message {
+.camera-feed__offline-message,
+.camera-feed__checking-message {
   font-size: 0.875rem;
   font-weight: 500;
 }

@@ -8,8 +8,9 @@ const CAMERA_STATUS_INTERVAL_MS = 30_000;
 export type CameraConnection = "checking" | "online" | "offline";
 
 /**
- * Tracks whether a camera is sending images. Unknown results count as
- * online, so a failed check never hides a working feed.
+ * Tracks whether a camera is sending images. A missing/invalid status body
+ * counts as online so a flaky check never hides a working feed; explicit
+ * isOnline: false (including host unreachable) shows the offline state.
  */
 export function useCameraStatus(cameraId: string): CameraConnection {
   const [connection, setConnection] = useState<CameraConnection>("checking");
@@ -24,7 +25,7 @@ export function useCameraStatus(cameraId: string): CameraConnection {
         return;
       }
 
-      if (status && !status.isOnline) {
+      if (status?.isOnline === false) {
         setConnection("offline");
       } else {
         setConnection("online");
